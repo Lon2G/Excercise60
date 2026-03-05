@@ -1,0 +1,42 @@
+<div style="padding: 20px;">
+  <h2>Chi tiết sản phẩm</h2>
+  
+  <div *ngIf="product" style="max-width: 600px; margin: 20px auto;">
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td style="padding: 15px; background-color: #f0f0f0; font-weight: bold; width: 150px;">ID:</td>
+        <td style="padding: 15px;">{{ product.id }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 15px; background-color: #f0f0f0; font-weight: bold;">Tên sản phẩm:</td>
+        <td style="padding: 15px;">{{ product.name }}</td>
+      </tr>
+      <tr>
+        <td style="padding: 15px; background-color: #f0f0f0; font-weight: bold;">Giá:</td>
+        <td style="padding: 15px;">{{ product.price }},000 VNĐ</td>
+      </tr>
+      <tr>
+        <td style="padding: 15px; background-color: #f0f0f0; font-weight: bold;">Hình ảnh:</td>
+        <td style="padding: 15px; text-align: center;">
+          <img [src]="product.image" [alt]="product.name" style="max-width: 300px; height: auto;">
+        </td>
+      </tr>
+    </table>
+    
+    <div style="margin-top: 20px; text-align: center;">
+      <a routerLink="/" style="
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+      ">← Về trang chủ</a>
+    </div>
+  </div>
+  
+  <div *ngIf="!product" style="text-align: center; padding: 50px; color: #666;">
+    <h3>Không tìm thấy sản phẩm!</h3>
+    <a routerLink="/" style="color: #007bff;">Về trang chủ</a>
+  </div>
+</div>

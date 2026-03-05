@@ -1,0 +1,32 @@
+<div style="padding: 20px;">
+  <h2>Danh sách sản phẩm</h2>
+  
+  <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+      <tr style="background-color: #4CAF50; color: white;">
+        <th style="padding: 12px; text-align: center;">STT</th>
+        <th style="padding: 12px;">ID</th>
+        <th style="padding: 12px;">Tên sản phẩm</th>
+        <th style="padding: 12px;">Giá (VNĐ)</th>
+        <th style="padding: 12px; text-align: center;">Hình ảnh</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products; let i = index" style="border-bottom: 1px solid #ddd;">
+        <td style="padding: 12px; text-align: center;">{{ i + 1 }}</td>
+        <td style="padding: 12px;">{{ p.id }}</td>
+        <td style="padding: 12px;">{{ p.name }}</td>
+        <td style="padding: 12px;">{{ p.price }},000</td>
+        <td style="padding: 12px; text-align: center;">
+          <img 
+            [src]="p.image" 
+            [alt]="p.name" 
+            style="width: 100px; height: auto; cursor: pointer; transition: transform 0.3s; border-radius: 8px;"
+            (click)="view_detail(p.id)"
+            class="product-img"
+          >
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

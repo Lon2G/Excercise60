@@ -1,0 +1,19 @@
+<h2>fashion-detail works!</h2>
+
+<div style="margin: 10px 0;">
+  Fashion ID:
+  <input [(ngModel)]="fashionId" style="width: 320px;" />
+  <button (click)="search()">Search</button>
+</div>
+
+<div style="color:red" *ngIf="errMessage">{{ errMessage }}</div>
+
+<div *ngIf="fashion">
+  <p><b>Fashion Id:</b> {{ fashion._id }}</p>
+  <p><b>Fashion Subject:</b> {{ fashion.fashion_subject }}</p>
+  <p><b>Fashion Detail:</b> {{ fashion.fashion_detail }}</p>
+
+  <div *ngIf="fashion.fashion_image">
+    <img [src]="fashion.fashion_image" width="250" />
+  </div>
+</div>
